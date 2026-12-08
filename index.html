@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HCAI Language Education Lab</title>
+<meta name="claude:search" content="A draft website for a university research group on human-centered AI for language education. It has sections for research areas, team members, publications, news, joining the lab and contact, laid out as a ruled editorial grid with a warm desert-sunset glow, grainy paper ground, wide display lettering and a drawing of a sparkle star circled by letters from many writing systems. Similar to an academic lab homepage or research group site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, but academic: confident, calm, few hues, fine rules and air
+   IDEA a ruled university broadsheet: every section a cell in one black-ruled grid, lit by a Sonoran sunset glow
+   PICTURE the AI sparkle star at the centre of an orbit of letters from the languages our learners speak
+   COLOUR grainy stone ground, near-black ink, sunset rose to sand glow, Arizona red accent, Arizona blue bars
+   TYPE Unbounded (wide display, from the reference) + Manrope text
+   LAYOUT laptop: 12-column ruled grid, picture left, title and nav cells right; phone: title, picture, nav cells, stacked */
+:root{color-scheme:light dark;--bg:light-dark(#e8e6e2,#131418);--ink:light-dark(#151515,#ece9e4);--mute:light-dark(#4a4a4a,#b7b3ac);--rule:light-dark(#151515,#5a5a60);--red:light-dark(#ab0520,#ff5a6e);--blue:light-dark(#0c234b,#1d3a6e);--rose:#f07f98;--sand:#f6b679;--card:light-dark(#efedea,#1a1b20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;position:relative}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.22;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+:root[data-theme=dark] body::before{mix-blend-mode:screen;opacity:.08}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) body::before{mix-blend-mode:screen;opacity:.08}}
+a{color:inherit}
+h1,h2,h3,.disp{font-family:Unbounded,"Arial Black",sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.05;margin:0}
+h3{font-size:19px;font-weight:500;letter-spacing:0}
+p{margin:0 0 .8em}
+.wrap{max-width:1320px;margin:0 auto;border-left:1.5px solid var(--rule);border-right:1.5px solid var(--rule);position:relative;isolation:isolate}
+.glows{position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none}
+.glow{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;pointer-events:none;background:radial-gradient(circle,var(--rose),var(--sand) 55%,transparent 72%)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+.c{border-bottom:1.5px solid var(--rule);border-right:1.5px solid var(--rule);padding:clamp(18px,2.2vw,30px)}
+.c.end{border-right:0}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1.5px solid var(--rule)}
+.top .in{max-width:1320px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(16px,2vw)}
+.mark{font-family:Unbounded,sans-serif;font-weight:700;font-size:22px;text-decoration:none;letter-spacing:-.03em;display:flex;align-items:center;gap:8px}
+.mark svg{width:20px;height:20px}
+.top nav{display:flex;flex-wrap:wrap;gap:2px 18px;margin-left:auto}
+.top nav a{text-decoration:none;font-weight:600;font-size:15px;padding:8px 0;border-bottom:2px solid transparent}
+.top nav a:hover,.top nav a:focus-visible{border-color:var(--red);outline:none}
+/* hero */
+.t1{grid-column:span 12;padding-block:clamp(26px,4vw,48px)}
+.t1 h1{font-size:clamp(30px,4.6vw,58px);text-wrap:balance;max-width:16ch}
+.t1 .sub{margin-top:16px;font-size:17px;color:var(--mute);max-width:60ch}
+.pic{grid-column:span 6;grid-row:span 3;padding:0;position:relative;min-height:420px;overflow:hidden}
+.pic svg{position:absolute;inset:0;width:100%;height:100%}
+.navc{grid-column:span 2;display:flex;justify-content:space-between;align-items:flex-start;text-decoration:none;font-family:Unbounded,sans-serif;font-weight:500;font-size:16px;min-height:76px;transition:background .2s}
+.navc:hover,.navc:focus-visible{background:var(--ink);color:var(--bg);outline:none}
+.arr{font-family:Manrope,sans-serif;font-size:20px;line-height:1}
+.navc .tag{display:inline-block}
+.navc.on .tag{background:linear-gradient(90deg,var(--rose),var(--sand));padding:0 6px;color:#151515}
+.about{grid-column:span 4}
+.where{grid-column:span 2;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.star{width:64px;height:64px;color:var(--ink)}
+.about h2,.where h2{font-size:20px;font-weight:500;margin-bottom:12px}
+.facts{grid-column:span 6;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0}
+.facts div{padding:clamp(18px,2.2vw,30px);border-right:1.5px solid var(--rule)}
+.facts div:last-child{border-right:0}
+.facts b{display:block;font-family:Unbounded,sans-serif;font-size:clamp(28px,3.4vw,42px);line-height:1;margin-bottom:8px}
+.facts span{font-size:14px;color:var(--mute)}
+/* section heads: the reference's repeated outline word */
+.head{grid-column:span 12;display:flex;justify-content:center;align-items:center;gap:clamp(14px,3vw,40px);padding-block:clamp(18px,2.6vw,30px);overflow:hidden;white-space:nowrap}
+.head span{font-family:Unbounded,sans-serif;font-weight:700;font-size:clamp(28px,5vw,62px);line-height:1;letter-spacing:-.02em}
+.head.long span{font-size:clamp(24px,3.6vw,46px)}
+.head .o{color:transparent;-webkit-text-stroke:1.2px var(--mute);opacity:.7}
+.bar{grid-column:span 12;background:var(--blue);color:#fff;font-family:Unbounded,sans-serif;font-size:16px;padding:12px clamp(18px,2.2vw,30px)}
+/* research */
+.area{grid-column:span 4;display:flex;flex-direction:column}
+.area .ic{width:100%;height:120px;margin:-4px 0 18px;border:1.5px solid var(--rule);border-radius:2px;overflow:hidden;background:var(--card)}
+.area h3{margin-bottom:10px}
+.area p{font-size:15.5px}
+.more{margin-top:auto;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;text-decoration:none;padding-top:14px}
+.more::before{content:"";flex:1;height:1.5px;background:var(--rule)}
+.more i{font-style:normal;width:40px;height:40px;border:1.5px solid var(--rule);border-radius:50%;display:grid;place-items:center;background:var(--bg)}
+.note{grid-column:span 12;font-size:13.5px;color:var(--mute);padding-block:12px}
+/* people */
+.person{grid-column:span 4;display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-items:start}
+.ph{width:96px;height:118px;border:1.5px solid var(--rule);display:grid;place-items:center;font-family:Unbounded,sans-serif;font-size:26px;color:#151515;background:linear-gradient(160deg,var(--rose),var(--sand))}
+.person .role{font-size:14px;font-weight:700;color:var(--red);margin:4px 0 8px}
+.person p{font-size:15px;margin:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;border:1px solid var(--rule);border-radius:99px;padding:2px 10px}
+.links{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;font-size:14px;font-weight:600}
+/* publications */
+.pubs{grid-column:span 8}
+.pubside{grid-column:span 4;background:linear-gradient(170deg,color-mix(in srgb,var(--rose) 35%,transparent),color-mix(in srgb,var(--sand) 25%,transparent))}
+.pubside p{font-size:15px}
+.pub{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid color-mix(in srgb,var(--rule) 35%,transparent)}
+.pub:last-child{border-bottom:0}
+.pub .k{font-size:13.5px;font-weight:700;white-space:nowrap}
+.pub .k em{display:block;font-style:normal;font-weight:600;color:var(--red)}
+.pub .ti{font-weight:700}
+.pub .au{font-size:15px;color:var(--mute)}
+.filt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.filt button{font:600 14px Manrope,sans-serif;color:var(--ink);background:transparent;border:1.5px solid var(--rule);padding:9px 16px;min-height:44px;cursor:pointer}
+.filt button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.filt button:focus-visible,.form :focus-visible{outline:3px solid var(--red);outline-offset:2px}
+/* news + join */
+.news{grid-column:span 6}
+.item{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid color-mix(in srgb,var(--rule) 35%,transparent)}
+.item:last-child{border-bottom:0}
+.item time{font-size:13.5px;font-weight:700;white-space:nowrap}
+.join{grid-column:span 6}
+.join ul{padding-left:1.1em;margin:0 0 12px}
+.join li{margin-bottom:6px}
+/* contact */
+.know{grid-column:span 6;display:flex;flex-direction:column}
+.know .big{font-size:clamp(18px,1.8vw,22px);line-height:1.4;max-width:30ch}
+.disc{margin-top:auto;align-self:center;width:min(300px,80%);aspect-ratio:1}
+.form{grid-column:span 6}
+.form h2,.know h2{font-size:22px;font-weight:500;margin-bottom:16px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+label{display:block;font-size:13.5px;font-weight:700;margin-bottom:12px}
+input,textarea{display:block;width:100%;margin-top:6px;font:16px Manrope,sans-serif;color:var(--ink);background:transparent;border:1.5px solid var(--rule);padding:11px 12px;border-radius:0}
+textarea{min-height:110px;resize:vertical}
+.send{font:500 15px Unbounded,sans-serif;color:var(--ink);background:transparent;border:1.5px solid var(--rule);padding:12px 26px;min-height:46px;cursor:pointer}
+.send:hover{background:var(--ink);color:var(--bg)}
+#sent{font-size:14.5px;margin-top:12px;min-height:1.5em}
+.addr{border-top:1.5px solid var(--rule);margin:24px calc(-1*clamp(18px,2.2vw,30px)) 0;padding:20px clamp(18px,2.2vw,30px) 0;font-size:15px}
+/* footer */
+.foot{grid-column:span 12;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;border-bottom:0}
+.foot h3{font-family:Unbounded,sans-serif;font-size:16px;padding-bottom:10px;border-bottom:1.5px solid var(--rule);margin-bottom:12px}
+.foot a{display:block;text-decoration:none;padding:3px 0}
+.foot a:hover{text-decoration:underline}
+.copy{grid-column:span 12;text-align:center;font-size:13.5px;color:var(--mute);border-right:0;border-bottom:0;border-top:1.5px solid var(--rule)}
+@media(prefers-reduced-motion:no-preference){.spin{transform-box:fill-box;transform-origin:center;animation:sp 40s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}}
+@media(max-width:1000px){.pic{grid-column:span 12;grid-row:auto;min-height:360px}.navc{grid-column:span 4}.about{grid-column:span 8}.where{grid-column:span 4}.facts{grid-column:span 12}.area,.person{grid-column:span 6}.pubs,.pubside,.news,.join,.know,.form{grid-column:span 12}.foot{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.wrap{border:0}.c{border-right:0}.navc{grid-column:span 12;min-height:0}.about,.where,.area,.person{grid-column:span 12}.facts{grid-template-columns:minmax(0,1fr)}.facts div{border-right:0;border-bottom:1.5px solid var(--rule)}.facts div:last-child{border-bottom:0}.head .o{display:none}.row{grid-template-columns:minmax(0,1fr)}.pub,.item{grid-template-columns:minmax(0,1fr);gap:4px}.top nav{margin-left:0}.top nav a{font-size:14px}.pic{min-height:300px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="mark" href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13 8 16 11 24 12 16 13 13 16 12 24 11 16 8 13 0 12 8 11 11 8 12 0Z" fill="currentColor"/></svg>HCAI Lab</a>
+  <nav aria-label="Main">
+    <a href="#research">Research</a><a href="#people">People</a><a href="#publications">Publications</a><a href="#news">News</a><a href="#join">Join us</a><a href="#contact">Contact</a>
+  </nav>
+</div></header>
+
+<main class="wrap" id="home">
+  <div class="glows" aria-hidden="true">
+  <div class="glow" style="width:620px;height:520px;left:28%;top:120px"></div>
+  <div class="glow" style="width:520px;height:520px;right:-180px;top:1500px"></div>
+  <div class="glow" style="width:560px;height:480px;left:-200px;top:2900px"></div>
+  </div>
+
+  <section class="grid">
+    <div class="c t1 end">
+      <h1>Human-Centered AI for Language Education</h1>
+      <p class="sub">A research lab at the University of Arizona studying how artificial intelligence can support language learners and teachers, with people, not tools, at the centre.</p>
+    </div>
+
+    <div class="c pic" aria-label="Illustration: an AI sparkle star circled by letters from many writing systems">
+      <svg id="orbit" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true"></svg>
+    </div>
+    <a class="c navc on" href="#research"><span class="tag">Research</span><span class="arr">↗</span></a>
+    <a class="c navc" href="#people"><span class="tag">People</span><span class="arr">↗</span></a>
+    <a class="c navc end" href="#publications"><span class="tag">Publications</span><span class="arr">↗</span></a>
+
+    <div class="c about">
+      <h2>Who we are</h2>
+      <p>We are a team of researchers in language education and educational technology. We ask what AI should and should not do in a language classroom, and we design and test tools with learners and teachers rather than for them.</p>
+      <p>Our work spans second-language writing, teacher education and the ethics of AI for multilingual students.</p>
+    </div>
+    <div class="c where end">
+      <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13 8 16 11 24 12 16 13 13 16 12 24 11 16 8 13 0 12 8 11 11 8 12 0Z" fill="currentColor"/></svg>
+      <div><h2>Based in Tucson</h2><p style="font-size:15px;margin:0">University of Arizona, Tucson, Arizona</p></div>
+    </div>
+    <div class="c facts end">
+      <div><b id="nPeople">6</b><span>team members</span></div>
+      <div><b>1</b><span>book published</span></div>
+      <div><b>2</b><span>papers in preparation</span></div>
+    </div>
+  </section>
+
+  <section class="grid" id="research">
+    <div class="c head end" aria-hidden="true"><span class="o">research</span><span>research</span><span class="o">research</span></div>
+    <h2 class="c bar end" style="font-weight:500;letter-spacing:0">Research areas</h2>
+    <div id="areas" style="display:contents"></div>
+    <p class="c note end">Draft research areas. Replace them with the team's own wording.</p>
+  </section>
+
+  <section class="grid" id="people">
+    <div class="c head end" aria-hidden="true"><span class="o">people</span><span>people</span><span class="o">people</span></div>
+    <h2 class="c bar end" style="font-weight:500;letter-spacing:0">The team</h2>
+    <div id="team" style="display:contents"></div>
+    <p class="c note end">Sample profiles show the layout. Each member fills in the content checklist, and their real details go here.</p>
+  </section>
+
+  <section class="grid" id="publications">
+    <div class="c head long end" aria-hidden="true"><span class="o">publications</span><span>publications</span><span class="o">publications</span></div>
+    <div class="c pubs">
+      <div class="filt" role="group" aria-label="Filter publications">
+        <button type="button" data-f="all" aria-pressed="true">All</button>
+        <button type="button" data-f="Book" aria-pressed="false">Books</button>
+        <button type="button" data-f="Dissertation" aria-pressed="false">Dissertations</button>
+        <button type="button" data-f="In preparation" aria-pressed="false">In preparation</button>
+      </div>
+      <div id="pubs"></div>
+      <p class="note" style="padding:12px 0 0">Titles are sample entries. Each one becomes a real citation with a DOI or link.</p>
+    </div>
+    <aside class="c pubside end">
+      <h3 style="margin-bottom:12px">How we share our work</h3>
+      <p>Every entry links to the published version and, where the publisher allows it, a free copy.</p>
+      <p>Dissertations link to the University of Arizona's repository, so anyone can read them.</p>
+      <p style="margin:0">Papers still in progress are listed here, with no venue, until they are accepted.</p>
+    </aside>
+  </section>
+
+  <section class="grid">
+    <div class="c head end" aria-hidden="true"><span class="o">news</span><span>news</span><span class="o">join us</span></div>
+    <div class="c news" id="news">
+      <h2 style="font-size:22px;font-weight:500;margin-bottom:6px">Latest news</h2>
+      <div id="newsList"></div>
+    </div>
+    <div class="c join end" id="join">
+      <h2 style="font-size:22px;font-weight:500;margin-bottom:14px">Join us</h2>
+      <p>We welcome students and researchers who care about language learners and want to study AI critically and carefully.</p>
+      <ul>
+        <li><b>Graduate students:</b> doctoral and master's students at the University of Arizona can join a project or write a thesis with the lab.</li>
+        <li><b>Undergraduates:</b> research assistant roles are posted here when they open.</li>
+        <li><b>Teachers and schools:</b> we look for classroom partners who want to try and shape new tools.</li>
+      </ul>
+      <p style="margin:0">To get in touch, send a short note on your interests and your CV through the contact form below.</p>
+    </div>
+  </section>
+
+  <section class="grid" id="contact">
+    <div class="c head end" aria-hidden="true"><span>contact</span><span class="o">contact</span><span>contact</span></div>
+    <div class="c know">
+      <h2>Talk to us</h2>
+      <p class="big">Have a question about our research, or want to collaborate? Send us a message and a member of the team will answer.</p>
+      <svg class="disc" viewBox="0 0 300 300" aria-hidden="true" id="disc"></svg>
+    </div>
+    <div class="c form end">
+      <h2>Send a message</h2>
+      <form id="cf" novalidate>
+        <div class="row">
+          <label for="f-name">Name<input id="f-name" name="name" autocomplete="name" required></label>
+          <label for="f-mail">Email<input id="f-mail" name="email" type="email" autocomplete="email" required></label>
+        </div>
+        <label for="f-msg">Message<textarea id="f-msg" name="message" required></textarea></label>
+        <button class="send" type="submit">Send ↗</button>
+        <p id="sent" role="status"></p>
+      </form>
+      <div class="addr">
+        <b>Human-Centered AI for Language Education Lab</b><br>
+        University of Arizona<br>Tucson, AZ 85721, USA
+      </div>
+    </div>
+  </section>
+
+  <footer class="grid">
+    <div class="c foot end">
+      <div><a class="mark" href="#home" style="font-size:26px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13 8 16 11 24 12 16 13 13 16 12 24 11 16 8 13 0 12 8 11 11 8 12 0Z" fill="currentColor"/></svg>HCAI Lab</a><p style="font-size:14px;color:var(--mute);margin-top:12px">Human-Centered AI for Language Education, University of Arizona</p></div>
+      <div><h3>Research ↗</h3><a href="#research">Research areas</a><a href="#publications">Publications</a></div>
+      <div><h3>People ↗</h3><a href="#people">The team</a><a href="#join">Join us</a></div>
+      <div><h3>Contact ↗</h3><a href="#news">News</a><a href="#contact">Send a message</a></div>
+    </div>
+    <p class="c copy">© 2026 Human-Centered AI for Language Education Lab, University of Arizona</p>
+  </footer>
+</main>
+
+<script>
+{
+/* ======== CONTENT: edit these lists to update the site ======== */
+const AREAS = [
+  {t:"AI feedback on learner writing", d:"How do language learners read, trust and use feedback from AI writing tools, and how does it compare with feedback from teachers and peers?", ic:"write"},
+  {t:"Teachers and AI", d:"What do language teachers need to know to use AI well? We co-design professional learning and classroom activities with teachers.", ic:"teach"},
+  {t:"Equity for multilingual learners", d:"Whose languages and voices do AI systems serve? We study bias, access and privacy for multilingual students.", ic:"world"}
+];
+const TEAM = [
+  {n:"Principal Investigator", r:"Lab director, Professor", b:"Leads the lab and its research agenda in educational technology and language education.", i:["Educational technology","AI in education"], l:["Profile","Google Scholar","Email"]},
+  {n:"Team member", r:"PhD, Postdoctoral researcher", b:"Studies how second-language writers use AI feedback. Dissertation on technology-mediated writing.", i:["L2 writing","Feedback"], l:["ORCID","LinkedIn"]},
+  {n:"Team member", r:"Doctoral candidate", b:"Researches teacher beliefs about generative AI in English language classrooms.", i:["Teacher education","TESOL"], l:["Google Scholar"]},
+  {n:"Team member", r:"Doctoral student", b:"Works on fairness and multilingual learners in AI-supported assessment.", i:["Assessment","Equity"], l:["Website"]},
+  {n:"Team member", r:"Doctoral student", b:"Designs and tests chat-based speaking practice with adult learners.", i:["Speaking","Learning design"], l:["ORCID"]},
+  {n:"Team member", r:"Graduate research assistant", b:"Supports data collection and analysis across lab projects.", i:["Research methods"], l:["LinkedIn"]}
+];
+const PUBS = [
+  {y:"2025", k:"Book", t:"Title of the team's book", a:"Author names", v:"Publisher name"},
+  {y:"2024", k:"Dissertation", t:"Title of a member's dissertation", a:"Member name", v:"PhD dissertation, University of Arizona"},
+  {y:"2023", k:"Dissertation", t:"Title of a member's dissertation", a:"Member name", v:"PhD dissertation, University of Arizona"},
+  {y:"2026", k:"In preparation", t:"Working title of paper one", a:"Lab authors", v:"Manuscript in preparation"},
+  {y:"2026", k:"In preparation", t:"Working title of paper two", a:"Lab authors", v:"Manuscript in preparation"}
+];
+const NEWS = [
+  {d:"Dec 2026", t:"Our lab website is live. Profiles and publications are being added this month."},
+  {d:"Fall 2026", t:"Two manuscripts in preparation, on AI feedback and on teachers' use of AI."},
+  {d:"2025", t:"The team's book is published. See Publications for details."}
+];
+/* ============================================================== */
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ini = n => n.split(/\s+/).map(w => w[0]).join("").slice(0,2).toUpperCase();
+const STAR = "M12 0C13 8 16 11 24 12 16 13 13 16 12 24 11 16 8 13 0 12 8 11 11 8 12 0Z";
+
+const icons = {
+  write:`<svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice" width="100%" height="100%"><defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#f07f98"/><stop offset="1" stop-color="#f6b679"/></linearGradient></defs><rect x="40" y="18" width="150" height="110" fill="url(#g1)"/>${[38,54,70,86].map((y,i)=>`<rect x="56" y="${y}" width="${[110,92,118,70][i]}" height="5" fill="#151515" opacity=".8"/>`).join("")}<path d="M212 40h60a10 10 0 0 1 10 10v26a10 10 0 0 1-10 10h-36l-14 12v-12a10 10 0 0 1-10-10V50a10 10 0 0 1 10-10z" fill="none" stroke="currentColor" stroke-width="2"/><path transform="translate(230 51) scale(1)" d="${STAR}" fill="currentColor"/></svg>`,
+  teach:`<svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice" width="100%" height="100%"><circle cx="110" cy="62" r="34" fill="#f6b679"/><circle cx="170" cy="62" r="34" fill="#f07f98" style="mix-blend-mode:multiply"/><circle cx="110" cy="56" r="9" fill="#151515"/><path d="M92 86q18-20 36 0" fill="#151515"/><path transform="translate(158 50)" d="${STAR}" fill="#151515"/><path d="M30 108h240" stroke="currentColor" stroke-width="2"/></svg>`,
+  world:`<svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice" width="100%" height="100%"><circle cx="150" cy="64" r="44" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="150" cy="64" rx="20" ry="44" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M106 64h88" stroke="currentColor" stroke-width="1.5"/>${["ñ","ع","中","한","ç","ə"].map((g,i)=>{const a=i/6*Math.PI*2-.5,x=150+Math.cos(a)*112,y=64+Math.sin(a)*40;return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="14" fill="${i%2?"#f07f98":"#f6b679"}"/><text x="${x.toFixed(1)}" y="${(y+5).toFixed(1)}" text-anchor="middle" font-size="15" font-family="sans-serif" fill="#151515">${g}</text>`}).join("")}</svg>`
+};
+
+document.getElementById("areas").innerHTML = AREAS.map((a,i) => `<article class="c area${i===AREAS.length-1?" end":""}"><div class="ic">${icons[a.ic]||""}</div><h3>${esc(a.t)}</h3><p>${esc(a.d)}</p><a class="more" href="#publications">Related work<i>↗</i></a></article>`).join("");
+
+document.getElementById("team").innerHTML = TEAM.map((p,i) => `<article class="c person${i%3===2?" end":""}"><div class="ph" aria-hidden="true">${esc(ini(p.n))}</div><div><h3>${esc(p.n)}</h3><p class="role">${esc(p.r)}</p><p>${esc(p.b)}</p><div class="chips">${p.i.map(x=>`<span>${esc(x)}</span>`).join("")}</div><div class="links">${p.l.map(x=>`<a href="#people">${esc(x)} ↗</a>`).join("")}</div></div></article>`).join("");
+document.getElementById("nPeople").textContent = TEAM.length;
+
+const pubBox = document.getElementById("pubs");
+const renderPubs = f => {
+  const list = PUBS.filter(p => f==="all" || p.k===f).sort((a,b) => b.y.localeCompare(a.y));
+  pubBox.innerHTML = list.map(p => `<div class="pub"><div class="k">${esc(p.y)}<em>${esc(p.k)}</em></div><div><div class="ti">${esc(p.t)}</div><div class="au">${esc(p.a)}. ${esc(p.v)}.</div></div></div>`).join("") || "<p>No entries yet.</p>";
+};
+renderPubs("all");
+document.querySelectorAll(".filt button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".filt button").forEach(x => x.setAttribute("aria-pressed", x===b));
+  renderPubs(b.dataset.f);
+}));
+
+document.getElementById("newsList").innerHTML = NEWS.map(n => `<div class="item"><time>${esc(n.d)}</time><p style="margin:0">${esc(n.t)}</p></div>`).join("");
+
+/* hero picture: sparkle star in an orbit of scripts */
+const glyphs = ["A","ñ","語","ع","한","ç","Ж","ə","अ","ü","ê","ß"];
+let seed = 7; const rnd = () => (seed = seed*16807 % 2147483647) / 2147483647;
+const cx=300, cy=300;
+let o = `<defs><radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f07f98"/><stop offset=".55" stop-color="#f6b679" stop-opacity=".85"/><stop offset="1" stop-color="#f6b679" stop-opacity="0"/></radialGradient><linearGradient id="dk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2a2e"/><stop offset="1" stop-color="#050505"/></linearGradient></defs>`;
+o += `<circle cx="${cx}" cy="${cy}" r="260" fill="url(#sun)"/>`;
+[120,190,255].forEach((r,i) => o += `<ellipse cx="${cx}" cy="${cy}" rx="${r}" ry="${r*.62}" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="1.2" ${i===1?'stroke-dasharray="3 6"':''} transform="rotate(-18 ${cx} ${cy})"/>`);
+const nodes = glyphs.map((g,i) => {const ring=[120,190,255][i%3], a=i/glyphs.length*Math.PI*2+rnd()*.3, t=-18*Math.PI/180;
+  const ex=Math.cos(a)*ring, ey=Math.sin(a)*ring*.62; return {g, x:cx+ex*Math.cos(t)-ey*Math.sin(t), y:cy+ex*Math.sin(t)+ey*Math.cos(t), r:18+rnd()*8};});
+nodes.forEach(n => o += `<line x1="${cx}" y1="${cy}" x2="${n.x.toFixed(1)}" y2="${n.y.toFixed(1)}" stroke="currentColor" stroke-opacity=".25" stroke-width="1"/>`);
+o += `<g class="spin"><path transform="translate(${cx-92} ${cy-92}) scale(7.67)" d="${STAR}" fill="url(#dk)"/><path transform="translate(${cx-92} ${cy-92}) scale(7.67)" d="M12 0C13 8 16 11 24 12 16 13 13 16 12 24" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width=".25"/></g>`;
+nodes.forEach((n,i) => o += `<g><circle cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="${n.r.toFixed(1)}" fill="${i%3===0?"#151515":"#efedea"}" stroke="#151515" stroke-width="1.5"/><text x="${n.x.toFixed(1)}" y="${(n.y+n.r*.36).toFixed(1)}" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="700" font-size="${(n.r*.95).toFixed(1)}" fill="${i%3===0?"#efedea":"#151515"}">${n.g}</text></g>`);
+const orbit = document.getElementById("orbit"); orbit.style.color = "var(--ink)"; orbit.innerHTML = o;
+
+/* contact disc: dotted halftone around the star, like the reference's dotted circle */
+let d = `<circle cx="150" cy="150" r="148" fill="#151515"/>`;
+for (let r=40; r<=140; r+=10) for (let k=0, n=Math.round(r/4); k<n; k++){const a=k/n*Math.PI*2+r; d += `<circle cx="${(150+Math.cos(a)*r).toFixed(1)}" cy="${(150+Math.sin(a)*r).toFixed(1)}" r="${(2.6-r/70).toFixed(2)}" fill="#efedea" opacity="${(1-r/170).toFixed(2)}"/>`;}
+d += `<circle cx="150" cy="150" r="62" fill="url(#cg)"/><defs><linearGradient id="cg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#f07f98"/><stop offset="1" stop-color="#f6b679"/></linearGradient></defs><path transform="translate(118 118) scale(2.67)" d="${STAR}" fill="#151515"/>`;
+document.getElementById("disc").innerHTML = d;
+
+/* contact form: GitHub Pages has no server, so this shows what will happen */
+document.getElementById("cf").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = e.target, out = document.getElementById("sent");
+  if (!f.checkValidity()) { out.textContent = "Please fill in your name, a valid email and a message."; return; }
+  out.textContent = "Thank you. This draft site doesn't send messages yet. On the live site this form will deliver your note to the lab.";
+  f.reset();
+});
+}
+</script>
+</body>
+</html>
