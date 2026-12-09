@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HCAI Language Education Lab</title>
-<meta name="claude:search" content="A draft website for a university research group on human-centered AI for language education. It has sections for research areas, team members, publications, news, joining the lab and contact, laid out as a ruled editorial grid with a warm desert-sunset glow, grainy paper ground, wide display lettering and a drawing of a sparkle star circled by letters from many writing systems. Similar to an academic lab homepage or research group site.">
+<meta name="claude:search" content="A draft website for a university research group on human-centered AI for language education. It has sections for research areas, team members, publications, news and contact, laid out as a ruled editorial grid with a warm desert-sunset glow, grainy paper ground, wide display lettering and a drawing of a sparkle star circled by letters from many writing systems. Similar to an academic lab homepage or research group site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
@@ -98,14 +98,11 @@ p{margin:0 0 .8em}
 .filt button{font:600 14px Manrope,sans-serif;color:var(--ink);background:transparent;border:1.5px solid var(--rule);padding:9px 16px;min-height:44px;cursor:pointer}
 .filt button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .filt button:focus-visible,.form :focus-visible{outline:3px solid var(--red);outline-offset:2px}
-/* news + join */
-.news{grid-column:span 6}
+/* news */
+.news{grid-column:span 12}
 .item{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid color-mix(in srgb,var(--rule) 35%,transparent)}
 .item:last-child{border-bottom:0}
 .item time{font-size:13.5px;font-weight:700;white-space:nowrap}
-.join{grid-column:span 6}
-.join ul{padding-left:1.1em;margin:0 0 12px}
-.join li{margin-bottom:6px}
 /* contact */
 .know{grid-column:span 6;display:flex;flex-direction:column}
 .know .big{font-size:clamp(18px,1.8vw,22px);line-height:1.4;max-width:30ch}
@@ -127,7 +124,7 @@ textarea{min-height:110px;resize:vertical}
 .foot a:hover{text-decoration:underline}
 .copy{grid-column:span 12;text-align:center;font-size:13.5px;color:var(--mute);border-right:0;border-bottom:0;border-top:1.5px solid var(--rule)}
 @media(prefers-reduced-motion:no-preference){.spin{transform-box:fill-box;transform-origin:center;animation:sp 40s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}}
-@media(max-width:1000px){.pic{grid-column:span 12;grid-row:auto;min-height:360px}.navc{grid-column:span 4}.about{grid-column:span 8}.where{grid-column:span 4}.facts{grid-column:span 12}.area,.person{grid-column:span 6}.pubs,.pubside,.news,.join,.know,.form{grid-column:span 12}.foot{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1000px){.pic{grid-column:span 12;grid-row:auto;min-height:360px}.navc{grid-column:span 4}.about{grid-column:span 8}.where{grid-column:span 4}.facts{grid-column:span 12}.area,.person{grid-column:span 6}.pubs,.pubside,.know,.form{grid-column:span 12}.foot{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.wrap{border:0}.c{border-right:0}.navc{grid-column:span 12;min-height:0}.about,.where,.area,.person{grid-column:span 12}.facts{grid-template-columns:minmax(0,1fr)}.facts div{border-right:0;border-bottom:1.5px solid var(--rule)}.facts div:last-child{border-bottom:0}.head .o{display:none}.row{grid-template-columns:minmax(0,1fr)}.pub,.item{grid-template-columns:minmax(0,1fr);gap:4px}.top nav{margin-left:0}.top nav a{font-size:14px}.pic{min-height:300px}}
 </style>
 </head>
@@ -135,7 +132,7 @@ textarea{min-height:110px;resize:vertical}
 <header class="top"><div class="in">
   <a class="mark" href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13 8 16 11 24 12 16 13 13 16 12 24 11 16 8 13 0 12 8 11 11 8 12 0Z" fill="currentColor"/></svg>HCAI Lab</a>
   <nav aria-label="Main">
-    <a href="#research">Research</a><a href="#people">People</a><a href="#publications">Publications</a><a href="#news">News</a><a href="#join">Join us</a><a href="#contact">Contact</a>
+    <a href="#research">Research</a><a href="#people">People</a><a href="#publications">Publications</a><a href="#news">News</a><a href="#contact">Contact</a>
   </nav>
 </div></header>
 
@@ -210,20 +207,10 @@ textarea{min-height:110px;resize:vertical}
   </section>
 
   <section class="grid">
-    <div class="c head end" aria-hidden="true"><span class="o">news</span><span>news</span><span class="o">join us</span></div>
-    <div class="c news" id="news">
+    <div class="c head end" aria-hidden="true"><span class="o">news</span><span>news</span><span class="o">news</span></div>
+    <div class="c news end" id="news">
       <h2 style="font-size:22px;font-weight:500;margin-bottom:6px">Latest news</h2>
       <div id="newsList"></div>
-    </div>
-    <div class="c join end" id="join">
-      <h2 style="font-size:22px;font-weight:500;margin-bottom:14px">Join us</h2>
-      <p>We welcome students and researchers who care about language learners and want to study AI critically and carefully.</p>
-      <ul>
-        <li><b>Graduate students:</b> doctoral and master's students at the University of Arizona can join a project or write a thesis with the lab.</li>
-        <li><b>Undergraduates:</b> research assistant roles are posted here when they open.</li>
-        <li><b>Teachers and schools:</b> we look for classroom partners who want to try and shape new tools.</li>
-      </ul>
-      <p style="margin:0">To get in touch, send a short note on your interests and your CV through the contact form below.</p>
     </div>
   </section>
 
@@ -231,7 +218,7 @@ textarea{min-height:110px;resize:vertical}
     <div class="c head end" aria-hidden="true"><span>contact</span><span class="o">contact</span><span>contact</span></div>
     <div class="c know">
       <h2>Talk to us</h2>
-      <p class="big">Have a question about our research, or want to collaborate? Send us a message and a member of the team will answer.</p>
+      <p class="big">Contact us if you would like to join us or ask questions about our work.</p>
       <svg class="disc" viewBox="0 0 300 300" aria-hidden="true" id="disc"></svg>
     </div>
     <div class="c form end">
@@ -256,7 +243,7 @@ textarea{min-height:110px;resize:vertical}
     <div class="c foot end">
       <div><a class="mark" href="#home" style="font-size:26px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13 8 16 11 24 12 16 13 13 16 12 24 11 16 8 13 0 12 8 11 11 8 12 0Z" fill="currentColor"/></svg>HCAI Lab</a><p style="font-size:14px;color:var(--mute);margin-top:12px">Human-Centered AI for Language Education, University of Arizona</p></div>
       <div><h3>Research ↗</h3><a href="#research">Research areas</a><a href="#publications">Publications</a></div>
-      <div><h3>People ↗</h3><a href="#people">The team</a><a href="#join">Join us</a></div>
+      <div><h3>People ↗</h3><a href="#people">The team</a><a href="#contact">Contact us</a></div>
       <div><h3>Contact ↗</h3><a href="#news">News</a><a href="#contact">Send a message</a></div>
     </div>
     <p class="c copy">© 2026 Human-Centered AI for Language Education Lab, University of Arizona</p>

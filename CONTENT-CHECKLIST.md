@@ -1,6 +1,6 @@
 # What we need for the lab website
 
-This list is based on well-made research group sites (for example zwickergroup.org, which has Research, People, Publications, Software, News, Join us and Contact pages). Please send your answers to the person updating the site.
+This list is based on well-made research group sites (for example zwickergroup.org, which has Research, People, Publications, Software, News, Join us and Contact pages; we leave out Join us for now). Please send your answers to the person updating the site.
 
 ## 1. From every team member
 
@@ -42,12 +42,7 @@ For each item: authors, year, title, venue (journal, publisher, or "in preparati
 
 A few short items, each with a date and one or two sentences: the book's release, defended dissertations, conference talks, awards, new members, papers accepted.
 
-## 5. Join us
-
-- Which roles are open now (PhD students, MA students, undergraduate RAs, teacher partners)
-- What applicants should send and to whom
-
-## 6. Before going live
+## 5. Before going live
 
 - Everyone has agreed to their photo and bio being public
 - All links work
