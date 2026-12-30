@@ -278,6 +278,8 @@ const TEAM = [
    f:"Outside of work, she enjoys playing tennis and learning new languages.",
    i:["Human-centered AI","Generative AI in higher education","Second-language learning","AI literacy"],
    l:[["ORCID","https://orcid.org/0000-0002-4189-4042"]], e:""},
+  {n:"Dilara Avci", r:"Lab member", a:"", img:"", b:["Full profile coming soon."], f:"", i:[], l:[], e:""},
+  {n:"Gozde Durgut", r:"Lab member", a:"", img:"", b:["Full profile coming soon."], f:"", i:[], l:[], e:""},
   {n:"Alona Kladieva", r:"Doctoral candidate (ABD)", a:"University of Arizona", img:"images/team/kladieva.jpg",
    b:["Alona Kladieva examines culturally responsive AI literacy, multilingual writing development, and equitable language education. She designs research-based professional development that supports instructors in integrating AI tools responsibly and fostering identity-affirming language and writing practices. Her background in writing placement and assessment informs her commitment to inclusive, data-informed approaches to teaching, research, and educator training."],
    f:"Alona's favorite tropes in book love stories are enemies to lovers, slow burn, and time travel.",
@@ -332,7 +334,7 @@ document.getElementById("team").innerHTML = TEAM.map((p,i) => {
   const lead = i === 0, end = lead || i % 2 === 0;
   const photo = p.img ? `<img class="ph" src="${esc(p.img)}" alt="Portrait of ${esc(p.n)}" loading="lazy">` : `<div class="ph" aria-hidden="true">${esc(ini(p.n))}</div>`;
   const links = p.l.map(([t,u]) => ext(t,u)).concat(p.e ? [`<a href="mailto:${esc(p.e)}">${esc(p.e)}</a>`] : []).join("");
-  return `<article class="c person${lead?" lead":""}${end?" end":""}">${photo}<div><h3>${esc(p.n)}</h3><p class="role">${esc(p.r)}</p>${p.a?`<p class="aff">${esc(p.a)}</p>`:""}<div class="bio">${p.b.map(x=>`<p>${esc(x)}</p>`).join("")}</div>${p.f?`<p class="fun"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${STAR}" fill="currentColor"/></svg><span><b>Fun fact:</b> ${esc(p.f)}</span></p>`:""}<div class="chips">${p.i.map(x=>`<span>${esc(x)}</span>`).join("")}</div>${links?`<div class="links">${links}</div>`:""}</div></article>`;
+  return `<article class="c person${lead?" lead":""}${end?" end":""}">${photo}<div><h3>${esc(p.n)}</h3><p class="role">${esc(p.r)}</p>${p.a?`<p class="aff">${esc(p.a)}</p>`:""}<div class="bio">${p.b.map(x=>`<p>${esc(x)}</p>`).join("")}</div>${p.f?`<p class="fun"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${STAR}" fill="currentColor"/></svg><span><b>Fun fact:</b> ${esc(p.f)}</span></p>`:""}${p.i.length?`<div class="chips">${p.i.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:""}${links?`<div class="links">${links}</div>`:""}</div></article>`;
 }).join("");
 document.getElementById("nPeople").textContent = TEAM.length;
 
