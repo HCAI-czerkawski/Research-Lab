@@ -80,6 +80,7 @@ p{margin:0 0 .8em}
 .person{grid-column:span 6;display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;align-items:start}
 .person.lead{grid-column:span 12;grid-template-columns:220px minmax(0,1fr);gap:32px}
 .ph{display:grid;place-items:center;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border:1.5px solid var(--rule);font-family:Unbounded,sans-serif;font-size:30px;color:#151515;background:linear-gradient(160deg,var(--rose),var(--sand))}
+img.ph{aspect-ratio:auto}
 .person h3{font-size:21px}
 .lead h3{font-size:clamp(22px,2.4vw,28px)}
 .person .role{font-size:14.5px;font-weight:700;color:var(--red);margin:6px 0 2px}
@@ -297,7 +298,7 @@ const TEAM = [
       "His research interests center on technology-enhanced language education and informal language learning. He is particularly interested in using qualitative research methods to explore learner agency, teacher roles, and learning design, and in how learners' interests and experiences shape their engagement with technology and relate to their identities. Serdar is a recipient of the 2025 Fulbright PhD Award."],
    f:"Outside of academia, he enjoys going to the gym, exploring new places, and spending time with friends.",
    i:["Technology-enhanced language education","Informal language learning","Learner agency","Qualitative research"],
-   l:[], e:""}
+   l:[["LinkedIn","https://www.linkedin.com/in/serdarsenelt/"]], e:""}
 ];
 const PUBS = [
   {y:"2026", k:"Article", t:"Culturally Responsive AI Literacy: Valuing Students' Repertoires in AI-Mediated Writing", a:"Kladieva, A.", v:"Digital Studies in Language and Literature, 3(2), 367–396", u:"https://doi.org/10.1515/dsll-2026-0010"},
@@ -329,7 +330,7 @@ document.getElementById("areas").innerHTML = AREAS.map((a,i) => `<article class=
 const ext = (label, url) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)} ↗</a>`;
 document.getElementById("team").innerHTML = TEAM.map((p,i) => {
   const lead = i === 0, end = lead || i % 2 === 0;
-  const photo = p.img ? `<img class="ph" src="${esc(p.img)}" alt="Portrait of ${esc(p.n)}" loading="lazy" width="480" height="600">` : `<div class="ph" aria-hidden="true">${esc(ini(p.n))}</div>`;
+  const photo = p.img ? `<img class="ph" src="${esc(p.img)}" alt="Portrait of ${esc(p.n)}" loading="lazy">` : `<div class="ph" aria-hidden="true">${esc(ini(p.n))}</div>`;
   const links = p.l.map(([t,u]) => ext(t,u)).concat(p.e ? [`<a href="mailto:${esc(p.e)}">${esc(p.e)}</a>`] : []).join("");
   return `<article class="c person${lead?" lead":""}${end?" end":""}">${photo}<div><h3>${esc(p.n)}</h3><p class="role">${esc(p.r)}</p>${p.a?`<p class="aff">${esc(p.a)}</p>`:""}<div class="bio">${p.b.map(x=>`<p>${esc(x)}</p>`).join("")}</div>${p.f?`<p class="fun"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${STAR}" fill="currentColor"/></svg><span><b>Fun fact:</b> ${esc(p.f)}</span></p>`:""}<div class="chips">${p.i.map(x=>`<span>${esc(x)}</span>`).join("")}</div>${links?`<div class="links">${links}</div>`:""}</div></article>`;
 }).join("");
