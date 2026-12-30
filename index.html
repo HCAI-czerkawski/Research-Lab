@@ -77,13 +77,23 @@ p{margin:0 0 .8em}
 .more i{font-style:normal;width:40px;height:40px;border:1.5px solid var(--rule);border-radius:50%;display:grid;place-items:center;background:var(--bg)}
 .note{grid-column:span 12;font-size:13.5px;color:var(--mute);padding-block:12px}
 /* people */
-.person{grid-column:span 4;display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-items:start}
-.ph{width:96px;height:118px;border:1.5px solid var(--rule);display:grid;place-items:center;font-family:Unbounded,sans-serif;font-size:26px;color:#151515;background:linear-gradient(160deg,var(--rose),var(--sand))}
-.person .role{font-size:14px;font-weight:700;color:var(--red);margin:4px 0 8px}
-.person p{font-size:15px;margin:0 0 8px}
+.person{grid-column:span 6;display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;align-items:start}
+.person.lead{grid-column:span 12;grid-template-columns:220px minmax(0,1fr);gap:32px}
+.ph{display:grid;place-items:center;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border:1.5px solid var(--rule);font-family:Unbounded,sans-serif;font-size:30px;color:#151515;background:linear-gradient(160deg,var(--rose),var(--sand))}
+.person h3{font-size:21px}
+.lead h3{font-size:clamp(22px,2.4vw,28px)}
+.person .role{font-size:14.5px;font-weight:700;color:var(--red);margin:6px 0 2px}
+.person .aff{font-size:14px;color:var(--mute);margin:0 0 12px}
+.person p{font-size:15px;margin:0 0 10px}
+.lead .bio{columns:2 300px;column-gap:36px}
+.lead .bio p{break-inside:avoid}
+.fun{display:flex;gap:8px;align-items:baseline;font-size:14.5px;margin:4px 0 14px}
+.fun svg{flex:none;width:12px;height:12px;color:var(--red);transform:translateY(1px)}
+.fun b{white-space:nowrap}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips span{font-size:13px;border:1px solid var(--rule);border-radius:99px;padding:2px 10px}
-.links{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;font-size:14px;font-weight:600}
+.links{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:12px;font-size:14px;font-weight:600}
+.links a{padding:4px 0;overflow-wrap:anywhere}
 /* publications */
 .pubs{grid-column:span 8}
 .pubside{grid-column:span 4;background:linear-gradient(170deg,color-mix(in srgb,var(--rose) 35%,transparent),color-mix(in srgb,var(--sand) 25%,transparent))}
@@ -124,8 +134,8 @@ textarea{min-height:110px;resize:vertical}
 .foot a:hover{text-decoration:underline}
 .copy{grid-column:span 12;text-align:center;font-size:13.5px;color:var(--mute);border-right:0;border-bottom:0;border-top:1.5px solid var(--rule)}
 @media(prefers-reduced-motion:no-preference){.spin{transform-box:fill-box;transform-origin:center;animation:sp 40s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}}
-@media(max-width:1000px){.pic{grid-column:span 12;grid-row:auto;min-height:360px}.navc{grid-column:span 4}.about{grid-column:span 8}.where{grid-column:span 4}.facts{grid-column:span 12}.area,.person{grid-column:span 6}.pubs,.pubside,.know,.form{grid-column:span 12}.foot{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.wrap{border:0}.c{border-right:0}.navc{grid-column:span 12;min-height:0}.about,.where,.area,.person{grid-column:span 12}.facts{grid-template-columns:minmax(0,1fr)}.facts div{border-right:0;border-bottom:1.5px solid var(--rule)}.facts div:last-child{border-bottom:0}.head .o{display:none}.row{grid-template-columns:minmax(0,1fr)}.pub,.item{grid-template-columns:minmax(0,1fr);gap:4px}.top nav{margin-left:0}.top nav a{font-size:14px}.pic{min-height:300px}}
+@media(max-width:1000px){.pic{grid-column:span 12;grid-row:auto;min-height:360px}.navc{grid-column:span 4}.about{grid-column:span 8}.where{grid-column:span 4}.facts{grid-column:span 12}.area{grid-column:span 6}.person{grid-column:span 12}.pubs,.pubside,.know,.form{grid-column:span 12}.foot{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.wrap{border:0}.c{border-right:0}.navc{grid-column:span 12;min-height:0}.about,.where,.area,.person{grid-column:span 12}.person,.person.lead{grid-template-columns:minmax(0,1fr);gap:16px}.person .ph{width:150px}.lead .bio{columns:1}.facts{grid-template-columns:minmax(0,1fr)}.facts div{border-right:0;border-bottom:1.5px solid var(--rule)}.facts div:last-child{border-bottom:0}.head .o{display:none}.row{grid-template-columns:minmax(0,1fr)}.pub,.item{grid-template-columns:minmax(0,1fr);gap:4px}.top nav{margin-left:0}.top nav a{font-size:14px}.pic{min-height:300px}}
 </style>
 </head>
 <body>
@@ -183,20 +193,20 @@ textarea{min-height:110px;resize:vertical}
     <div class="c head end" aria-hidden="true"><span class="o">people</span><span>people</span><span class="o">people</span></div>
     <h2 class="c bar end" style="font-weight:500;letter-spacing:0">The team</h2>
     <div id="team" style="display:contents"></div>
-    <p class="c note end">Sample profiles show the layout. Each member fills in the content checklist, and their real details go here.</p>
-  </section>
+      </section>
 
   <section class="grid" id="publications">
     <div class="c head long end" aria-hidden="true"><span class="o">publications</span><span>publications</span><span class="o">publications</span></div>
     <div class="c pubs">
       <div class="filt" role="group" aria-label="Filter publications">
         <button type="button" data-f="all" aria-pressed="true">All</button>
+        <button type="button" data-f="Article" aria-pressed="false">Articles</button>
         <button type="button" data-f="Book" aria-pressed="false">Books</button>
         <button type="button" data-f="Dissertation" aria-pressed="false">Dissertations</button>
         <button type="button" data-f="In preparation" aria-pressed="false">In preparation</button>
       </div>
       <div id="pubs"></div>
-      <p class="note" style="padding:12px 0 0">Titles are sample entries. Each one becomes a real citation with a DOI or link.</p>
+      <p class="note" style="padding:12px 0 0">The book, dissertation and in-preparation titles are still sample entries until their details arrive.</p>
     </div>
     <aside class="c pubside end">
       <h3 style="margin-bottom:12px">How we share our work</h3>
@@ -259,14 +269,38 @@ const AREAS = [
   {t:"Equity for multilingual learners", d:"Whose languages and voices do AI systems serve? We study bias, access and privacy for multilingual students.", ic:"world"}
 ];
 const TEAM = [
-  {n:"Principal Investigator", r:"Lab director, Professor", b:"Leads the lab and its research agenda in educational technology and language education.", i:["Educational technology","AI in education"], l:["Profile","Google Scholar","Email"]},
-  {n:"Team member", r:"PhD, Postdoctoral researcher", b:"Studies how second-language writers use AI feedback. Dissertation on technology-mediated writing.", i:["L2 writing","Feedback"], l:["ORCID","LinkedIn"]},
-  {n:"Team member", r:"Doctoral candidate", b:"Researches teacher beliefs about generative AI in English language classrooms.", i:["Teacher education","TESOL"], l:["Google Scholar"]},
-  {n:"Team member", r:"Doctoral student", b:"Works on fairness and multilingual learners in AI-supported assessment.", i:["Assessment","Equity"], l:["Website"]},
-  {n:"Team member", r:"Doctoral student", b:"Designs and tests chat-based speaking practice with adult learners.", i:["Speaking","Learning design"], l:["ORCID"]},
-  {n:"Team member", r:"Graduate research assistant", b:"Supports data collection and analysis across lab projects.", i:["Research methods"], l:["LinkedIn"]}
+  // Order: lab director first, then members by last name.
+  // img: a 4:5 portrait in images/team/ (leave "" to show initials). l: [label, link] pairs. e: public email ("" to hide).
+  {n:"Betül Czerkawski", r:"Lab director and Professor", a:"College of Information Science; Second Language Acquisition and Teaching (SLAT) Program", img:"images/team/czerkawski.jpg",
+   b:["Dr. Betül Czerkawski is a Professor in the College of Information Science at the University of Arizona and a faculty member in the Second Language Acquisition and Teaching (SLAT) Program. She specializes in emerging technologies and the learning sciences. Her research centers on human-centered learning with artificial intelligence, including generative AI in higher education and second-language learning, as well as AI literacy. At the heart of her work is a learning sciences question: how do people learn with AI, and how can these tools be designed to support, rather than replace, human learning and teaching?",
+      "At the University of Arizona, Dr. Czerkawski teaches a range of courses, including AI and the Art & Design of Learning, Human-Computer Interaction, capstone courses, and research methods courses. Over more than two decades in higher education, she has served as Professor, Program Director, Fulbright Grant Manager, Fulbright Specialist, Fulbright Scholar, Post-Doctoral Researcher, Distance Education Mentor, Course Designer, and Journal Editor. She has presented and published more than 100 peer-reviewed papers."],
+   f:"Outside of work, she enjoys playing tennis and learning new languages.",
+   i:["Human-centered AI","Generative AI in higher education","Second-language learning","AI literacy"],
+   l:[["ORCID","https://orcid.org/0000-0002-4189-4042"]], e:""},
+  {n:"Alona Kladieva", r:"Doctoral candidate (ABD)", a:"University of Arizona", img:"images/team/kladieva.jpg",
+   b:["Alona Kladieva examines culturally responsive AI literacy, multilingual writing development, and equitable language education. She designs research-based professional development that supports instructors in integrating AI tools responsibly and fostering identity-affirming language and writing practices. Her background in writing placement and assessment informs her commitment to inclusive, data-informed approaches to teaching, research, and educator training."],
+   f:"Alona's favorite tropes in book love stories are enemies to lovers, slow burn, and time travel.",
+   i:["L2 writing","Culturally responsive AI","Inclusive language learning"],
+   l:[["Google Scholar","https://scholar.google.com/citations?user=ui7L8REAAAAJ&hl=en"]], e:"kladieva@arizona.edu"},
+  {n:"Sara Leila", r:"PhD student and Graduate teaching associate", a:"Second Language Acquisition and Teaching (SLAT)", img:"",
+   b:["Sara Leila is a PhD student in Second Language Acquisition and Teaching (SLAT) at the University of Arizona. She earned her BA in English language and literature from Ain Shams University in Cairo, Egypt, and a master's degree in Teaching English as a Second Language (TESL) at the University of Arizona. She also received the Fulbright FLTA scholarship to teach Arabic at the University of New Hampshire. She is currently a graduate teaching associate in the Writing Program at the University of Arizona. Her research interests are at the intersection of L2 writing, technology-enhanced learning, sociolinguistics, and human-centered AI."],
+   f:"Sara is a very picky eater.",
+   i:["L2 writing","Technology-enhanced learning","Sociolinguistics","Human-centered AI"],
+   l:[["Google Scholar","https://scholar.google.com/citations?user=SXFvdkcAAAAJ&hl=en"],["LinkedIn","https://www.linkedin.com/in/sara-leila-9aba851a8/"]], e:""},
+  {n:"Alysa Meng", r:"PhD student", a:"Information, University of Arizona", img:"images/team/meng.jpg",
+   b:["Alysa Meng is an Information PhD student studying computing in cultural heritage settings. She uses data science, natural language processing, and software-based approaches to design systems that make cultural heritage work more accessible, and then evaluates their sociotechnical implications. She earned a BA in Mathematics and Spanish, a BS in Computer Science, and an MS in Computer Science & Engineering from the University of Washington. She is also interested in interdisciplinary computing education, and spent a year as a full-time software engineer before beginning her PhD."],
+   f:"Despite having a Spanish degree, Alysa speaks Khmer as a heritage language and examines the impact of AI on Khmer culture and language preservation in her free time. Her academic trajectory is a great conversation starter.",
+   i:["Cultural heritage computing","Natural language processing","Data science","Computing education"],
+   l:[["Personal website","https://kpwce.github.io/"]], e:"menga@arizona.edu"},
+  {n:"Serdar Sen", r:"PhD student", a:"Second Language Acquisition and Teaching (SLAT)", img:"images/team/sen.jpg",
+   b:["Serdar Sen is a second-year PhD student in the Second Language Acquisition and Teaching program at the University of Arizona. Before joining the program, he earned his MA in English Language Education and BA in English Language Teaching from Bolu Abant İzzet Baysal University in Türkiye. His academic and professional experience includes teaching English, working with international pre-service language teachers on research projects, and working in generative AI development and evaluation.",
+      "His research interests center on technology-enhanced language education and informal language learning. He is particularly interested in using qualitative research methods to explore learner agency, teacher roles, and learning design, and in how learners' interests and experiences shape their engagement with technology and relate to their identities. Serdar is a recipient of the 2025 Fulbright PhD Award."],
+   f:"Outside of academia, he enjoys going to the gym, exploring new places, and spending time with friends.",
+   i:["Technology-enhanced language education","Informal language learning","Learner agency","Qualitative research"],
+   l:[], e:""}
 ];
 const PUBS = [
+  {y:"2026", k:"Article", t:"Culturally Responsive AI Literacy: Valuing Students' Repertoires in AI-Mediated Writing", a:"Kladieva, A.", v:"Digital Studies in Language and Literature, 3(2), 367–396", u:"https://doi.org/10.1515/dsll-2026-0010"},
   {y:"2025", k:"Book", t:"Title of the team's book", a:"Author names", v:"Publisher name"},
   {y:"2024", k:"Dissertation", t:"Title of a member's dissertation", a:"Member name", v:"PhD dissertation, University of Arizona"},
   {y:"2023", k:"Dissertation", t:"Title of a member's dissertation", a:"Member name", v:"PhD dissertation, University of Arizona"},
@@ -292,13 +326,19 @@ const icons = {
 
 document.getElementById("areas").innerHTML = AREAS.map((a,i) => `<article class="c area${i===AREAS.length-1?" end":""}"><div class="ic">${icons[a.ic]||""}</div><h3>${esc(a.t)}</h3><p>${esc(a.d)}</p><a class="more" href="#publications">Related work<i>↗</i></a></article>`).join("");
 
-document.getElementById("team").innerHTML = TEAM.map((p,i) => `<article class="c person${i%3===2?" end":""}"><div class="ph" aria-hidden="true">${esc(ini(p.n))}</div><div><h3>${esc(p.n)}</h3><p class="role">${esc(p.r)}</p><p>${esc(p.b)}</p><div class="chips">${p.i.map(x=>`<span>${esc(x)}</span>`).join("")}</div><div class="links">${p.l.map(x=>`<a href="#people">${esc(x)} ↗</a>`).join("")}</div></div></article>`).join("");
+const ext = (label, url) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)} ↗</a>`;
+document.getElementById("team").innerHTML = TEAM.map((p,i) => {
+  const lead = i === 0, end = lead || i % 2 === 0;
+  const photo = p.img ? `<img class="ph" src="${esc(p.img)}" alt="Portrait of ${esc(p.n)}" loading="lazy" width="480" height="600">` : `<div class="ph" aria-hidden="true">${esc(ini(p.n))}</div>`;
+  const links = p.l.map(([t,u]) => ext(t,u)).concat(p.e ? [`<a href="mailto:${esc(p.e)}">${esc(p.e)}</a>`] : []).join("");
+  return `<article class="c person${lead?" lead":""}${end?" end":""}">${photo}<div><h3>${esc(p.n)}</h3><p class="role">${esc(p.r)}</p>${p.a?`<p class="aff">${esc(p.a)}</p>`:""}<div class="bio">${p.b.map(x=>`<p>${esc(x)}</p>`).join("")}</div>${p.f?`<p class="fun"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${STAR}" fill="currentColor"/></svg><span><b>Fun fact:</b> ${esc(p.f)}</span></p>`:""}<div class="chips">${p.i.map(x=>`<span>${esc(x)}</span>`).join("")}</div>${links?`<div class="links">${links}</div>`:""}</div></article>`;
+}).join("");
 document.getElementById("nPeople").textContent = TEAM.length;
 
 const pubBox = document.getElementById("pubs");
 const renderPubs = f => {
   const list = PUBS.filter(p => f==="all" || p.k===f).sort((a,b) => b.y.localeCompare(a.y));
-  pubBox.innerHTML = list.map(p => `<div class="pub"><div class="k">${esc(p.y)}<em>${esc(p.k)}</em></div><div><div class="ti">${esc(p.t)}</div><div class="au">${esc(p.a)}. ${esc(p.v)}.</div></div></div>`).join("") || "<p>No entries yet.</p>";
+  pubBox.innerHTML = list.map(p => `<div class="pub"><div class="k">${esc(p.y)}<em>${esc(p.k)}</em></div><div><div class="ti">${p.u ? `<a href="${esc(p.u)}" target="_blank" rel="noopener">${esc(p.t)}</a>` : esc(p.t)}</div><div class="au">${esc(p.a.replace(/\.$/,""))}. ${esc(p.v)}.</div></div></div>`).join("") || "<p>No entries yet.</p>";
 };
 renderPubs("all");
 document.querySelectorAll(".filt button").forEach(b => b.addEventListener("click", () => {
